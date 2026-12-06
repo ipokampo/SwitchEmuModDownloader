@@ -3,7 +3,11 @@ name: Build Windows exe
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -26,3 +30,13 @@ jobs:
         with:
           name: SwitchEmuModDownloader-1.6.1-win-x64
           path: publish/SwitchEmuModDownloader.exe
+
+      - name: Create GitHub release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          Copy-Item publish/SwitchEmuModDownloader.exe "SwitchEmuModDownloader-$tag-win-x64.exe"
+          gh release create $tag "SwitchEmuModDownloader-$tag-win-x64.exe" --title "Switch Emu Mod Downloader $tag" --notes-file .github/release-notes.md

@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 <br>
 
+## [1.6.1.0] - 2026-12-06 (maintained fork)
+
+### Changed
+
+- Official mods source switched to the community mirror `yuzu-mirror/yuzu-mod-archive`.
+- TheBoy181 mods downloaded as a single repo zip instead of the GitHub API (fixes rate-limit crash); cached next to the exe.
+- Mods are downloaded first and installed per game version; mismatched versions are reported with the version they need.
+- Existing mods are never overwritten.
+- Errors logged to `SwitchEmuModDownloader.log`.
+
+### Removed
+
+- LexouilleTM download server and the upstream update check.
+
+<br>
+
 ## [1.5.1.0] - 2024-03-08
 
 ### Added

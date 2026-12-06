@@ -18,8 +18,7 @@ it created the per-game folders but left them empty because the download links w
 - LexouilleTM source and the upstream update check were removed.
 
 ## Download
-Windows x64 build: [Actions](https://github.com/ipokampo/SwitchEmuModDownloader/actions) → latest successful "Build Windows exe" run → artifact `SwitchEmuModDownloader-1.6.1-win-x64`
-(you need to be signed in to GitHub to download artifacts).
+Windows x64 (self-contained single exe): [latest release](https://github.com/ipokampo/SwitchEmuModDownloader/releases/latest).
 
 ## Notes
 - If there is a `user` folder next to the exe, it is treated as a portable emulator folder.
