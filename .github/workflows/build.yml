@@ -3,7 +3,6 @@ name: Build Windows exe
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
   workflow_dispatch:
 
 permissions:
@@ -31,12 +30,16 @@ jobs:
           name: SwitchEmuModDownloader-1.6.1-win-x64
           path: publish/SwitchEmuModDownloader.exe
 
-      - name: Create GitHub release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Create GitHub release for this version if it doesn't exist yet
+        if: github.ref == 'refs/heads/main'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = "${{ github.ref_name }}"
+          $v = (Get-Content version -Raw).Trim()
+          $tag = "v" + ($v -replace '\.0$','')
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) { Write-Host "Release $tag already exists, skipping"; exit 0 }
           Copy-Item publish/SwitchEmuModDownloader.exe "SwitchEmuModDownloader-$tag-win-x64.exe"
-          gh release create $tag "SwitchEmuModDownloader-$tag-win-x64.exe" --title "Switch Emu Mod Downloader $tag" --notes-file .github/release-notes.md
+          gh release create $tag "SwitchEmuModDownloader-$tag-win-x64.exe" --target $env:GITHUB_SHA --title "Switch Emu Mod Downloader $tag" --notes-file .github/release-notes.md
+          exit $LASTEXITCODE
