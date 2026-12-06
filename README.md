@@ -1,11 +1,37 @@
-![GitHub OS](https://img.shields.io/static/v1?label=OS&message=WINDOWS%20|%20LINUX%20|%20STEAMOS&style=for-the-badge&color=brightgreen)
-![GitHub Release](https://img.shields.io/github/v/release/amakvana/YuzuModDownloader?style=for-the-badge)
-![GitHub all releases](https://img.shields.io/github/downloads/amakvana/YuzuModDownloader/total?style=for-the-badge)
-![GitHub license](https://img.shields.io/github/license/amakvana/YuzuModDownloader?style=for-the-badge)
+![GitHub license](https://img.shields.io/github/license/ipokampo/SwitchEmuModDownloader?style=for-the-badge)
+![Build](https://img.shields.io/github/actions/workflow/status/ipokampo/SwitchEmuModDownloader/build.yml?branch=main&style=for-the-badge&label=build)
 
-<!-- ![GitHub repo size](https://img.shields.io/github/repo-size/amakvana/YuzuModDownloader?style=for-the-badge) -->
+# Switch Emu Mod Downloader — maintained fork
 
-# Switch Emu Mod Downloader
+This is a modified fork of [amakvana/SwitchEmuModDownloader](https://github.com/amakvana/SwitchEmuModDownloader)
+(GPL-3.0), with changes made in 2026. The original is no longer maintained and its mod sources stopped working:
+it created the per-game folders but left them empty because the download links were dead.
+
+## What changed (v1.6.1)
+- Official mods are read from the community mirror `yuzu-mirror/yuzu-mod-archive`.
+- TheBoy181 mods (`theboy181/switch-ptchtxt-mods`) are downloaded as a single repo zip
+  (no GitHub API, so no rate-limit crash) and cached next to the exe.
+- Mods are always downloaded first and then installed per game version. Mods that don't
+  match your game version are skipped and reported with the version they need.
+- Existing mods are never overwritten.
+- Errors are written to `SwitchEmuModDownloader.log` next to the exe.
+- LexouilleTM source and the upstream update check were removed.
+
+## Download
+Windows x64 build: [Actions](https://github.com/ipokampo/SwitchEmuModDownloader/actions) → latest successful "build" run → artifact `SwitchEmuModDownloader-1.6.1-win-x64`
+(you need to be signed in to GitHub to download artifacts).
+
+## Notes
+- If there is a `user` folder next to the exe, it is treated as a portable emulator folder.
+  Run it from a folder without `user` to use your normal emulator data.
+- Works with yuzu and forks that use the same `load` folder layout.
+- All credit for the original program goes to [amakvana](https://github.com/amakvana).
+
+---
+
+## Original README
+
+The text below is the original project's README. Download links, badges and donation links in it refer to the original project.
 
 A Cross-Platform One-Click Games Mod Downloader for Switch emulators. Formerly known as YuzuModDownloader.
 
